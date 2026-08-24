@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Depois dos Créditos</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  background:#050505;
+  color:#fff;
+  font-family:Georgia,serif;
+  min-height:100vh;
+  overflow-x:hidden;
+}
+.screen{
+  min-height:100vh;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:28px 20px;
+  text-align:center;
+  animation:fade .8s ease;
+}
+.screen.active{display:flex}
+@keyframes fade{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.content{width:100%;max-width:650px}
+.small{
+  color:#aaa;
+  letter-spacing:4px;
+  text-transform:uppercase;
+  font-size:11px;
+  margin-bottom:20px;
+}
+h1{
+  font-size:clamp(42px,12vw,78px);
+  line-height:.95;
+  margin-bottom:20px;
+}
+h2{
+  font-size:clamp(28px,7vw,48px);
+  margin-bottom:18px;
+}
+p{
+  color:#d0d0d0;
+  font-size:17px;
+  line-height:1.7;
+  margin-bottom:25px;
+}
+.gold{color:#d7ad58}
+button{
+  border:1px solid #555;
+  background:#111;
+  color:#fff;
+  padding:16px 22px;
+  margin:7px;
+  border-radius:10px;
+  font-size:16px;
+  cursor:pointer;
+  transition:.25s;
+  width:min(100%,430px);
+}
+button:hover{
+  background:#d7ad58;
+  color:#050505;
+  transform:translateY(-2px);
+}
+.choice.correct{
+  border-color:#d7ad58;
+  background:#d7ad58;
+  color:#050505;
+}
+.choice.wrong{
+  border-color:#8b3030;
+  background:#351010;
+}
+.feedback{
+  min-height:30px;
+  margin:15px 0;
+  font-size:15px;
+}
+textarea{
+  width:100%;
+  min-height:150px;
+  background:#101010;
+  border:1px solid #444;
+  border-radius:12px;
+  color:#fff;
+  padding:18px;
+  font-size:16px;
+  resize:vertical;
+  outline:none;
+}
+textarea:focus{border-color:#d7ad58}
+.progress{
+  position:fixed;
+  top:0;
+  left:0;
+  height:3px;
+  background:#d7ad58;
+  transition:.4s;
+}
+.final{
+  background:#000;
+}
+.bigfinal{
+  font-size:clamp(55px,17vw,120px);
+  letter-spacing:8px;
+  animation:cinema 2s ease;
+}
+@keyframes cinema{
+  0%{opacity:0;letter-spacing:30px}
+  100%{opacity:1;letter-spacing:8px}
+}
+.hidden{display:none}
+.divider{
+  width:70px;
+  height:1px;
+  background:#d7ad58;
+  margin:25px auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="progress" id="progress"></div>
+
+<section class="screen active" id="intro">
+  <div class="content">
+    <div class="small">Uma história que ainda não terminou</div>
+    <h1>Depois dos<br><span class="gold">Créditos</span></h1>
+    <div class="divider"></div>
+    <p>
+      Algumas histórias parecem chegar ao fim.<br>
+      Mas algumas deixam uma cena depois dos créditos.
+    </p>
+    <button onclick="start()">▶ COMEÇAR</button>
+  </div>
+</section>
+
+<section class="screen" id="quiz">
+  <div class="content">
+    <div class="small" id="chapter">CAPÍTULO 01</div>
+    <h2 id="question"></h2>
+    <div id="choices"></div>
+    <div class="feedback" id="feedback"></div>
+    <button id="next" class="hidden" onclick="nextQuestion()">CONTINUAR →</button>
+  </div>
+</section>
+
+<section class="screen" id="open1">
+  <div class="content">
+    <div class="small">CAPÍTULO EXTRA</div>
+    <h2>Se você pudesse voltar a um momento nosso...</h2>
+    <p>Qual momento você escolheria?</p>
+    <textarea id="answer1" placeholder="Escreva aqui..."></textarea>
+    <button onclick="saveOpen('answer1','open2')">CONTINUAR →</button>
+  </div>
+</section>
+
+<section class="screen" id="open2">
+  <div class="content">
+    <div class="small">UMA PERGUNTA QUE TALVEZ NUNCA TENHA SIDO FEITA</div>
+    <h2>Se pudesse mudar alguma coisa na nossa história, o que mudaria?</h2>
+    <textarea id="answer2" placeholder="Escreva o que você realmente pensa..."></textarea>
+    <button onclick="saveOpen('answer2','open3')">CONTINUAR →</button>
+  </div>
+</section>
+
+<section class="screen" id="open3">
+  <div class="content">
+    <div class="small">SEM FILTROS</div>
+    <h2>Existe alguma coisa que você nunca me falou e gostaria que eu soubesse?</h2>
+    <textarea id="answer3" placeholder="Pode falar..."></textarea>
+    <button onclick="saveOpen('answer3','future')">CONTINUAR →</button>
+  </div>
+</section>
+
+<section class="screen" id="future">
+  <div class="content">
+    <div class="small">O QUE VEM DEPOIS?</div>
+    <h2>Quando você pensa no futuro, consegue imaginar nós dois fazendo parte da mesma história?</h2>
+
+    <button onclick="futureAnswer('Sim')">SIM</button>
+    <button onclick="futureAnswer('Não')">NÃO</button>
+    <button onclick="futureAnswer('Talvez')">TALVEZ</button>
+
+    <div id="futureBox" class="hidden">
+      <div class="divider"></div>
+      <p>Se quiser, explique do seu jeito.</p>
+      <textarea id="futureText" placeholder="Escreva aqui..."></textarea>
+      <button onclick="goTo('second')">CONTINUAR →</button>
+    </div>
+  </div>
+</section>
+
+<section class="screen" id="second">
+  <div class="content">
+    <div class="small">SEGUNDA CHANCE</div>
+    <h2>O que teria que acontecer para você se sentir seguro para tentar novamente?</h2>
+    <textarea id="answer4" placeholder="Sua resposta..."></textarea>
+    <button onclick="goTo('impossible')">CONTINUAR →</button>
+  </div>
+</section>
+
+<section class="screen" id="impossible">
+  <div class="content">
+    <div class="small">A PERGUNTA MAIS DIFÍCIL</div>
+    <h2>Você acha que difícil significa impossível?</h2>
+    <button onclick="goTo('choose')">SIM</button>
+    <button onclick="goTo('choose')">NÃO</button>
+    <button onclick="goTo('choose')">TALVEZ</button>
+    <button onclick="goTo('choose')">PREFIRO NÃO RESPONDER</button>
+  </div>
+</section>
+
+<section class="screen" id="choose">
+  <div class="content">
+    <div class="small">SE FOSSE PARA ESCOLHER UMA CENA...</div>
+    <h2>Se você pudesse escolher uma coisa para viver comigo novamente, o que escolheria?</h2>
+    <p>Que momento seria esse?</p>
+    <textarea id="answer5" placeholder="Escreva o momento..."></textarea>
+    <button onclick="goTo('movie')">CONTINUAR →</button>
+  </div>
+</section>
+
+<section class="screen" id="movie">
+  <div class="content">
+    <div class="small">ÚLTIMA PERGUNTA</div>
+    <h2>Qual filme da Marvel você acha que eu escolheria para assistir com você em uma noite qualquer?</h2>
+    <textarea id="answer6" placeholder="Seu palpite..."></textarea>
+    <button onclick="goTo('series')">CONTINUAR →</button>
+  </div>
+</section>
+
+<section class="screen" id="series">
+  <div class="content">
+    <div class="small">E SE A NOITE FOSSE LONGA?</div>
+    <h2>Se você tivesse que escolher uma série para passar a noite inteira assistindo comigo, qual seria?</h2>
+    <textarea id="answer7" placeholder="Qual série?"></textarea>
+    <button onclick="goTo('final')">VER O FINAL →</button>
+  </div>
+</section>
+
+<section class="screen final" id="final">
+  <div class="content">
+    <div class="small">DEPOIS DE TUDO...</div>
+    <div class="bigfinal">FIM</div>
+    <div class="divider"></div>
+    <h2 id="maybe" class="hidden">...ou talvez não.</h2>
+    <button id="reveal" onclick="reveal()">CONTINUAR</button>
+  </div>
+</section>
+
+<section class="screen" id="ending">
+  <div class="content">
+    <div class="small">UMA ÚLTIMA ESCOLHA</div>
+    <h2>Quer assistir ao próximo capítulo?</h2>
+    <button onclick="finish('SIM')">❤️ SIM</button>
+    <button onclick="finish('NÃO')">NÃO</button>
+    <button onclick="finish('TALVEZ')">TALVEZ</button>
+  </div>
+</section>
+
+<section class="screen final" id="done">
+  <div class="content">
+    <div class="small">FIM DOS CRÉDITOS</div>
+    <h1 class="gold">Obrigada por<br>assistir.</h1>
+    <p id="lastMessage"></p>
+    <div class="divider"></div>
+    <p>Algumas histórias não precisam de um final perfeito.<br>Às vezes, elas só precisam de um próximo capítulo.</p>
+  </div>
+</section>
+
+<script>
+
+const questions = [
+
+{
+q:"Quando começou a nossa história?",
+options:["São João","Carnaval","Ano Novo","Uma viagem"],
+correct:0
+},
+
+{
+q:"Só cinema: qual gênero combina com a nossa história?",
+options:["Comédia","Romance","Ação","Terror"],
+correct:2
+},
+
+{
+q:"Qual cantor mais fez parte da nossa história?",
+options:["Edson Gomes","Ana Vitória","Tarcísio do Acordeon","Matuê"],
+correct:0
+},
+
+{
+q:"Qual série a gente mais assistiu?",
+options:["Lucifer","Suits","La Casa de Papel","Grey's Anatomy"],
+correct:1
+},
+
+{
+q:"Entre todas as opções, qual era praticamente o nosso date oficial?",
+options:["Pizza","Espetinho","Esfiha","Hambúrguer"],
+correct:3
+},
+
+{
+q:"Se a nossa história acontecesse no MCU, quem seria mais provável de fazer alguma besteira e depois tentar consertar?",
+options:["Você","Ele","Os dois"],
+correct:0
+},
+
+{
+q:"Qual dessas coisas combina mais com nós dois?",
+options:[
+"Missão Impossível",
+"Uma história cheia de reviravoltas",
+"Nós dois tentando salvar o mundo",
+"Literalmente tudo isso"
+],
+correct:3
+},
+
+{
+q:"Você acredita que duas pessoas podem se afastar mesmo ainda existindo sentimento?",
+options:["Sim","Não","Talvez","Prefiro não responder"],
+correct:-1
+},
+
+{
+q:"Que tipo de história você acha que merece uma segunda chance?",
+options:[
+"Uma que nunca teve sentimento",
+"Uma que ainda tem algo para ser vivido",
+"Uma que já terminou completamente",
+"Não acredito em segunda chance"
+],
+correct:-1
+}
+
+];
+
+let current=0;
+
+function start(){
+  showQuiz();
+}
+
+function showQuiz(){
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+  document.getElementById("quiz").classList.add("active");
+
+  let q=questions[current];
+
+  document.getElementById("chapter").innerText=
+    "CAPÍTULO "+String(current+1).padStart(2,"0");
+
+  document.getElementById("question").innerText=q.q;
+
+  const choices=document.getElementById("choices");
+  choices.innerHTML="";
+  document.getElementById("feedback").innerText="";
+  document.getElementById("next").classList.add("hidden");
+
+  q.options.forEach((option,i)=>{
+    const b=document.createElement("button");
+    b.className="choice";
+    b.innerText=option;
+    b.onclick=()=>answer(i,b);
+    choices.appendChild(b);
+  });
+
+  document.getElementById("progress").style.width=
+    ((current+1)/questions.length*100)+"%";
+}
+
+function answer(i,button){
+
+  const q=questions[current];
+
+  document.querySelectorAll(".choice").forEach(b=>b.disabled=true);
+
+  if(q.correct===-1){
+
+    button.classList.add("correct");
+    document.getElementById("feedback").innerText=
+      "Essa resposta diz mais sobre você do que existe certo ou errado aqui.";
+
+  }else if(i===q.correct){
+
+    button.classList.add("correct");
+    document.getElementById("feedback").innerText=
+      "✓ Acertou. Você ainda lembra.";
+
+  }else{
+
+    button.classList.add("wrong");
+    document.getElementById("feedback").innerText=
+      "Quase... mas a resposta que marcou essa história foi outra.";
+  }
+
+  document.getElementById("next").classList.remove("hidden");
+}
+
+function nextQuestion(){
+
+  current++;
+
+  if(current<questions.length){
+    showQuiz();
+  }else{
+    goTo("open1");
+  }
+}
+
+function goTo(id){
+
+  document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+
+  window.scrollTo(0,0);
+}
+
+function saveOpen(id,next){
+
+  const text=document.getElementById(id).value.trim();
+
+  if(!text){
+    alert("Pode escrever alguma coisa antes de continuar. ❤️");
+    return;
+  }
+
+  goTo(next);
+}
+
+function futureAnswer(answer){
+
+  document.getElementById("futureBox").classList.remove("hidden");
+}
+
+function reveal(){
+
+  document.getElementById("maybe").classList.remove("hidden");
+  document.getElementById("reveal").innerText="CONTINUAR →";
+  document.getElementById("reveal").onclick=()=>{
+    goTo("ending");
+  };
+}
+
+function finish(answer){
+
+  const msg=document.getElementById("lastMessage");
+
+  if(answer==="SIM"){
+    msg.innerText="Então talvez essa história ainda tenha uma cena que ninguém viu.";
+  }else if(answer==="TALVEZ"){
+    msg.innerText="Talvez seja justamente aí que mora a próxima cena.";
+  }else{
+    msg.innerText="Algumas histórias também ensinam mesmo quando os créditos chegam.";
+  }
+
+  goTo("done");
+}
+
+</script>
+
+</body>
+</html>
