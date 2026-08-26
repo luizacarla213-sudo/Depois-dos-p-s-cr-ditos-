@@ -232,7 +232,10 @@ input:focus{
 
 <section class="screen active" id="intro">
   <div class="content">
-    <div class="small">Uma história que ainda não terminou</div>
+
+    <div class="small">
+      Uma história que ainda não terminou
+    </div>
 
     <h1>
       Depois dos<br>
@@ -246,11 +249,14 @@ input:focus{
       Mas algumas deixam uma cena depois dos créditos.
     </p>
 
-    <button onclick="start()">▶ COMEÇAR</button>
+    <button onclick="start()">
+      ▶ COMEÇAR
+    </button>
 
     <button onclick="openAdminLogin()">
       🔐 Área da Luiza
     </button>
+
   </div>
 </section>
 
@@ -282,7 +288,9 @@ input:focus{
 <section class="screen" id="open1">
   <div class="content">
 
-    <div class="small">CAPÍTULO EXTRA</div>
+    <div class="small">
+      CAPÍTULO EXTRA
+    </div>
 
     <h2>
       Se você pudesse voltar a um momento nosso...
@@ -331,7 +339,9 @@ input:focus{
 <section class="screen" id="open3">
   <div class="content">
 
-    <div class="small">SEM FILTROS</div>
+    <div class="small">
+      SEM FILTROS
+    </div>
 
     <h2>
       Existe alguma coisa que você nunca me falou
@@ -353,7 +363,9 @@ input:focus{
 <section class="screen" id="future">
   <div class="content">
 
-    <div class="small">O QUE VEM DEPOIS?</div>
+    <div class="small">
+      O QUE VEM DEPOIS?
+    </div>
 
     <h2>
       Quando você pensa no futuro,
@@ -361,9 +373,17 @@ input:focus{
       da mesma história?
     </h2>
 
-    <button onclick="futureAnswer('Sim')">SIM</button>
-    <button onclick="futureAnswer('Não')">NÃO</button>
-    <button onclick="futureAnswer('Talvez')">TALVEZ</button>
+    <button onclick="futureAnswer('Sim')">
+      SIM
+    </button>
+
+    <button onclick="futureAnswer('Não')">
+      NÃO
+    </button>
+
+    <button onclick="futureAnswer('Talvez')">
+      TALVEZ
+    </button>
 
     <div id="futureBox" class="hidden">
 
@@ -390,7 +410,9 @@ input:focus{
 <section class="screen" id="second">
   <div class="content">
 
-    <div class="small">SEGUNDA CHANCE</div>
+    <div class="small">
+      SEGUNDA CHANCE
+    </div>
 
     <h2>
       O que teria que acontecer para você
@@ -412,15 +434,26 @@ input:focus{
 <section class="screen" id="impossible">
   <div class="content">
 
-    <div class="small">A PERGUNTA MAIS DIFÍCIL</div>
+    <div class="small">
+      A PERGUNTA MAIS DIFÍCIL
+    </div>
 
     <h2>
       Você acha que difícil significa impossível?
     </h2>
 
-    <button onclick="impossibleAnswer('SIM')">SIM</button>
-    <button onclick="impossibleAnswer('NÃO')">NÃO</button>
-    <button onclick="impossibleAnswer('TALVEZ')">TALVEZ</button>
+    <button onclick="impossibleAnswer('SIM')">
+      SIM
+    </button>
+
+    <button onclick="impossibleAnswer('NÃO')">
+      NÃO
+    </button>
+
+    <button onclick="impossibleAnswer('TALVEZ')">
+      TALVEZ
+    </button>
+
     <button onclick="impossibleAnswer('PREFIRO NÃO RESPONDER')">
       PREFIRO NÃO RESPONDER
     </button>
@@ -442,7 +475,9 @@ input:focus{
       o que escolheria?
     </h2>
 
-    <p>Que momento seria esse?</p>
+    <p>
+      Que momento seria esse?
+    </p>
 
     <textarea
       id="answer5"
@@ -459,7 +494,9 @@ input:focus{
 <section class="screen" id="movie">
   <div class="content">
 
-    <div class="small">ÚLTIMA PERGUNTA</div>
+    <div class="small">
+      ÚLTIMA PERGUNTA
+    </div>
 
     <h2>
       Qual filme da Marvel você acha que eu
@@ -507,9 +544,13 @@ input:focus{
 <section class="screen final" id="final">
   <div class="content">
 
-    <div class="small">DEPOIS DE TUDO...</div>
+    <div class="small">
+      DEPOIS DE TUDO...
+    </div>
 
-    <div class="bigfinal">FIM</div>
+    <div class="bigfinal">
+      FIM
+    </div>
 
     <div class="divider"></div>
 
@@ -536,9 +577,17 @@ input:focus{
       Quer assistir ao próximo capítulo?
     </h2>
 
-    <button onclick="finish('SIM')">❤️ SIM</button>
-    <button onclick="finish('NÃO')">NÃO</button>
-    <button onclick="finish('TALVEZ')">TALVEZ</button>
+    <button onclick="finish('SIM')">
+      ❤️ SIM
+    </button>
+
+    <button onclick="finish('NÃO')">
+      NÃO
+    </button>
+
+    <button onclick="finish('TALVEZ')">
+      TALVEZ
+    </button>
 
   </div>
 </section>
@@ -579,7 +628,9 @@ input:focus{
       ÁREA RESTRITA
     </div>
 
-    <h2>Área da Luiza</h2>
+    <h2>
+      Área da Luiza
+    </h2>
 
     <p>
       Essa área é reservada para você.
@@ -613,7 +664,9 @@ input:focus{
       ÁREA DA LUIZA
     </div>
 
-    <h2>Respostas</h2>
+    <h2>
+      Respostas
+    </h2>
 
     <button onclick="loadResponses()">
       🔄 ATUALIZAR
@@ -624,9 +677,11 @@ input:focus{
     </button>
 
     <div id="adminContent">
+
       <p class="loading">
         Carregando respostas...
       </p>
+
     </div>
 
   </div>
@@ -653,7 +708,8 @@ window.supabase.createClient(
 
 /* SENHA DA ÁREA DA LUIZA */
 
-const ADMIN_PASSWORD = "Luiza123";
+const ADMIN_PASSWORD =
+"Luiza123";
 
 
 /* PERGUNTAS */
@@ -761,22 +817,32 @@ correct:-1
 ];
 
 
-let current=0;
-let quizAnswers=[];
-let futureChoice="";
-let impossibleChoice="";
-let finalChoice="";
-let openAnswers={};
+let current = 0;
+
+let quizAnswers = [];
+
+let futureChoice = "";
+
+let impossibleChoice = "";
+
+let finalChoice = "";
+
+let openAnswers = {};
 
 
 function start(){
 
-current=0;
-quizAnswers=[];
-futureChoice="";
-impossibleChoice="";
-finalChoice="";
-openAnswers={};
+current = 0;
+
+quizAnswers = [];
+
+futureChoice = "";
+
+impossibleChoice = "";
+
+finalChoice = "";
+
+openAnswers = {};
 
 showQuiz();
 
@@ -787,90 +853,127 @@ function showQuiz(){
 
 document
 .querySelectorAll(".screen")
-.forEach(x=>x.classList.remove("active"));
+.forEach(x =>
+  x.classList.remove("active")
+);
 
 document
 .getElementById("quiz")
 .classList.add("active");
 
-const q=questions[current];
 
-document.getElementById("chapter").innerText=
-"CAPÍTULO "+
-String(current+1).padStart(2,"0");
+const q =
+questions[current];
 
-document.getElementById("question").innerText=q.q;
 
-const choices=
+document
+.getElementById("chapter")
+.innerText =
+"CAPÍTULO " +
+String(current+1)
+.padStart(2,"0");
+
+
+document
+.getElementById("question")
+.innerText =
+q.q;
+
+
+const choices =
 document.getElementById("choices");
 
-choices.innerHTML="";
+choices.innerHTML = "";
 
-document.getElementById("feedback").innerText="";
+
+document
+.getElementById("feedback")
+.innerText = "";
+
 
 document
 .getElementById("next")
 .classList.add("hidden");
 
 
-q.options.forEach((option,i)=>{
+q.options.forEach(
+(option,i)=>{
 
-const b=document.createElement("button");
+const b =
+document.createElement("button");
 
-b.className="choice";
+b.className =
+"choice";
 
-b.innerText=option;
+b.innerText =
+option;
 
-b.onclick=()=>answer(i,b);
+b.onclick =
+()=>answer(i,b);
 
 choices.appendChild(b);
 
 });
 
 
-document.getElementById("progress").style.width=
-((current+1)/questions.length*100)+"%";
+document
+.getElementById("progress")
+.style.width =
+((current+1) /
+questions.length *
+100) +
+"%";
 
 }
 
 
 function answer(i,button){
 
-const q=questions[current];
+const q =
+questions[current];
+
 
 document
 .querySelectorAll(".choice")
-.forEach(b=>b.disabled=true);
+.forEach(
+b => b.disabled = true
+);
 
 
 quizAnswers.push({
 
 pergunta:q.q,
+
 resposta:q.options[i],
+
 indice:i,
 
 correta:
-q.correct===-1
-?null
-:i===q.correct
+q.correct === -1
+? null
+: i === q.correct
 
 });
 
 
-if(q.correct===-1){
+if(q.correct === -1){
 
 button.classList.add("correct");
 
-document.getElementById("feedback").innerText=
+document
+.getElementById("feedback")
+.innerText =
 "Essa resposta diz mais sobre você do que existe certo ou errado aqui.";
 
 }
 
-else if(i===q.correct){
+else if(i === q.correct){
 
 button.classList.add("correct");
 
-document.getElementById("feedback").innerText=
+document
+.getElementById("feedback")
+.innerText =
 "✓ Acertou. Você ainda lembra.";
 
 }
@@ -879,7 +982,9 @@ else{
 
 button.classList.add("wrong");
 
-document.getElementById("feedback").innerText=
+document
+.getElementById("feedback")
+.innerText =
 "Quase... mas a resposta que marcou essa história foi outra.";
 
 }
@@ -896,11 +1001,14 @@ function nextQuestion(){
 
 current++;
 
-if(current<questions.length){
+
+if(current < questions.length){
 
 showQuiz();
 
-}else{
+}
+
+else{
 
 goTo("open1");
 
@@ -913,11 +1021,15 @@ function goTo(id){
 
 document
 .querySelectorAll(".screen")
-.forEach(x=>x.classList.remove("active"));
+.forEach(x =>
+  x.classList.remove("active")
+);
+
 
 document
 .getElementById(id)
 .classList.add("active");
+
 
 window.scrollTo(0,0);
 
@@ -926,8 +1038,12 @@ window.scrollTo(0,0);
 
 function saveOpen(id,next){
 
-const text=
-document.getElementById(id).value.trim();
+const text =
+document
+.getElementById(id)
+.value
+.trim();
+
 
 if(!text){
 
@@ -939,7 +1055,10 @@ return;
 
 }
 
-openAnswers[id]=text;
+
+openAnswers[id] =
+text;
+
 
 goTo(next);
 
@@ -948,7 +1067,9 @@ goTo(next);
 
 function futureAnswer(answer){
 
-futureChoice=answer;
+futureChoice =
+answer;
+
 
 document
 .getElementById("futureBox")
@@ -959,7 +1080,9 @@ document
 
 function impossibleAnswer(answer){
 
-impossibleChoice=answer;
+impossibleChoice =
+answer;
+
 
 goTo("choose");
 
@@ -968,82 +1091,126 @@ goTo("choose");
 
 async function finishQuiz(){
 
-const answer4=
-document.getElementById("answer4")
-.value.trim();
+const answer4 =
+document
+.getElementById("answer4")
+.value
+.trim();
 
-const answer5=
-document.getElementById("answer5")
-.value.trim();
 
-const answer6=
-document.getElementById("answer6")
-.value.trim();
+const answer5 =
+document
+.getElementById("answer5")
+.value
+.trim();
 
-const answer7=
-document.getElementById("answer7")
-.value.trim();
+
+const answer6 =
+document
+.getElementById("answer6")
+.value
+.trim();
+
+
+const answer7 =
+document
+.getElementById("answer7")
+.value
+.trim();
 
 
 if(!answer4){
 
-alert("Responda antes de continuar. ❤️");
+alert(
+"Responda antes de continuar. ❤️"
+);
+
 goTo("second");
+
 return;
 
 }
+
 
 if(!answer5){
 
-alert("Responda antes de continuar. ❤️");
+alert(
+"Responda antes de continuar. ❤️"
+);
+
 goTo("choose");
+
 return;
 
 }
+
 
 if(!answer6){
 
-alert("Responda antes de continuar. ❤️");
+alert(
+"Responda antes de continuar. ❤️"
+);
+
 goTo("movie");
+
 return;
 
 }
+
 
 if(!answer7){
 
-alert("Responda antes de continuar. ❤️");
+alert(
+"Responda antes de continuar. ❤️"
+);
+
 goTo("series");
+
 return;
 
 }
 
 
-openAnswers.answer4=answer4;
-openAnswers.answer5=answer5;
-openAnswers.answer6=answer6;
-openAnswers.answer7=answer7;
+openAnswers.answer4 =
+answer4;
+
+openAnswers.answer5 =
+answer5;
+
+openAnswers.answer6 =
+answer6;
+
+openAnswers.answer7 =
+answer7;
 
 
-const record={
+const record = {
 
-respostas_quiz:quizAnswers,
+respostas_quiz:
+quizAnswers,
 
-respostas_abertas:openAnswers,
+respostas_abertas:
+openAnswers,
 
-futuro_escolha:futureChoice,
+futuro_escolha:
+futureChoice,
 
 futuro_texto:
-document.getElementById("futureText")
-.value.trim(),
+document
+.getElementById("futureText")
+.value
+.trim(),
 
-impossivel_escolha:impossibleChoice,
+impossivel_escolha:
+impossibleChoice,
 
-final_escolha:""
+final_escolha:
+""
 
 };
 
 
-const {data,error}=
+const {data,error} =
 await supabaseClient
 .from("quiz_respostas")
 .insert(record)
@@ -1081,14 +1248,18 @@ document
 .getElementById("maybe")
 .classList.remove("hidden");
 
-document
-.getElementById("reveal")
-.innerText="CONTINUAR →";
 
 document
 .getElementById("reveal")
-.onclick=()=>{
-goTo("ending");
+.innerText =
+"CONTINUAR →";
+
+
+document
+.getElementById("reveal")
+.onclick =
+()=>{
+  goTo("ending");
 };
 
 }
@@ -1096,15 +1267,19 @@ goTo("ending");
 
 async function finish(answer){
 
-finalChoice=answer;
+finalChoice =
+answer;
 
-const responseId=
-localStorage.getItem("quiz_resposta_id");
+
+const responseId =
+localStorage.getItem(
+"quiz_resposta_id"
+);
 
 
 if(responseId){
 
-const {error}=
+const {error} =
 await supabaseClient
 .from("quiz_respostas")
 .update({
@@ -1112,37 +1287,41 @@ final_escolha:answer
 })
 .eq("id",responseId);
 
+
 if(error){
+
 console.error(
 "Erro ao salvar escolha final:",
 error
 );
-}
 
 }
 
-
-const msg=
-document.getElementById("lastMessage");
+}
 
 
-if(answer==="SIM"){
+const msg =
+document
+.getElementById("lastMessage");
 
-msg.innerText=
+
+if(answer === "SIM"){
+
+msg.innerText =
 "Então talvez essa história ainda tenha uma cena que ninguém viu.";
 
 }
 
-else if(answer==="TALVEZ"){
+else if(answer === "TALVEZ"){
 
-msg.innerText=
+msg.innerText =
 "Talvez seja justamente aí que mora a próxima cena.";
 
 }
 
 else{
 
-msg.innerText=
+msg.innerText =
 "Algumas histórias também ensinam mesmo quando os créditos chegam.";
 
 }
@@ -1159,11 +1338,13 @@ function openAdminLogin(){
 
 document
 .getElementById("adminPassword")
-.value="";
+.value = "";
+
 
 document
 .getElementById("loginMessage")
-.innerText="";
+.innerText = "";
+
 
 goTo("adminLogin");
 
@@ -1172,19 +1353,21 @@ goTo("adminLogin");
 
 function loginAdmin(){
 
-const password=
+const password =
 document
 .getElementById("adminPassword")
 .value;
 
 
-if(password===ADMIN_PASSWORD){
+if(password === ADMIN_PASSWORD){
 
 document
 .getElementById("loginMessage")
-.innerText="";
+.innerText = "";
+
 
 goTo("admin");
+
 
 loadResponses();
 
@@ -1194,7 +1377,7 @@ else{
 
 document
 .getElementById("loginMessage")
-.innerText=
+.innerText =
 "Senha incorreta.";
 
 }
@@ -1202,38 +1385,92 @@ document
 }
 
 
+/*
+==================================================
+CARREGAMENTO DAS RESPOSTAS
+==================================================
+*/
+
 async function loadResponses(){
 
-const container=
-document.getElementById("adminContent");
+const container =
+document.getElementById(
+"adminContent"
+);
 
 
-container.innerHTML=
+container.innerHTML =
 '<p class="loading">Carregando respostas...</p>';
 
 
-const {data,error}=
+try{
+
+const {data,error} =
 await supabaseClient
 .from("quiz_respostas")
 .select("*")
-.order("criado_em",{ascending:false});
+.order(
+"criado_em",
+{
+ascending:false
+}
+);
 
+
+/* SE HOUVER ERRO */
 
 if(error){
 
-console.error(error);
+console.error(
+"ERRO AO CARREGAR:",
+error
+);
 
-container.innerHTML=
-"<p>Não foi possível carregar as respostas.</p>";
+
+/*
+Mostra o erro na própria Área da Luiza.
+Assim conseguimos descobrir exatamente
+o que o Supabase está recusando.
+*/
+
+const mensagem =
+error.message ||
+error.details ||
+error.hint ||
+"Erro desconhecido";
+
+
+container.innerHTML =
+
+"<div class='admin-box'>" +
+
+"<h3>Erro ao carregar respostas</h3>" +
+
+"<div class='answer-card'>" +
+
+"<div class='admin-label'>Mensagem do Supabase</div>" +
+
+"<div class='admin-answer'>" +
+
+escapeHtml(mensagem) +
+
+"</div>" +
+
+"</div>" +
+
+"</div>";
+
 
 return;
 
 }
 
 
-if(!data || data.length===0){
+/* SE NÃO HOUVER RESPOSTAS */
 
-container.innerHTML=
+if(!data || data.length === 0){
+
+container.innerHTML =
 "<p>Ainda não existe nenhuma resposta.</p>";
 
 return;
@@ -1241,93 +1478,151 @@ return;
 }
 
 
-container.innerHTML="";
+/* LIMPA A MENSAGEM DE CARREGAMENTO */
+
+container.innerHTML = "";
 
 
-data.forEach((registro,index)=>{
+/* MOSTRA CADA RESPOSTA */
 
-const card=
+data.forEach(
+(registro,index)=>{
+
+
+const card =
 document.createElement("div");
 
-card.className="admin-box";
+
+card.className =
+"admin-box";
 
 
-const dataFormatada=
+const dataFormatada =
 new Date(
 registro.criado_em
-).toLocaleString("pt-BR");
+)
+.toLocaleString("pt-BR");
 
 
-let html="";
+let html = "";
 
 
-html+=
-"<h3>Resposta #"+
-(data.length-index)+
+/* TÍTULO */
+
+html +=
+"<h3>Resposta #" +
+(data.length-index) +
 "</h3>";
 
 
-html+=
+/* DATA */
+
+html +=
 '<div class="answer-card">';
 
-html+=
-'<div class="admin-label">Data</div>';
+html +=
+'<div class="admin-label">' +
+"Data" +
+"</div>";
 
-html+=
-'<div class="admin-answer">'+
-dataFormatada+
-'</div>';
+html +=
+'<div class="admin-answer">' +
+dataFormatada +
+"</div>";
 
-html+=
+html +=
 "</div>";
 
 
-if(registro.respostas_quiz){
+/* PERGUNTAS DO QUIZ */
 
-registro.respostas_quiz.forEach((item,i)=>{
+if(
+Array.isArray(
+registro.respostas_quiz
+)
+){
 
-html+=
+registro.respostas_quiz
+.forEach(
+(item,i)=>{
+
+html +=
 '<div class="answer-card">';
 
-html+=
-'<div class="admin-label">'+
-"Pergunta "+
-(i+1)+
+
+html +=
+'<div class="admin-label">' +
+"Pergunta " +
+(i+1) +
 "</div>";
 
-html+=
-'<div class="admin-answer">'+
-escapeHtml(item.pergunta)+
-"<br><br>"+
-"<strong>Resposta:</strong> "+
-escapeHtml(item.resposta);
+
+html +=
+'<div class="admin-answer">';
 
 
-if(item.correta===true){
+html +=
+escapeHtml(
+item.pergunta ||
+""
+);
 
-html+="<br><br>✓ Acertou";
+
+html +=
+"<br><br>";
+
+
+html +=
+"<strong>Resposta:</strong> ";
+
+
+html +=
+escapeHtml(
+item.resposta ||
+""
+);
+
+
+if(
+item.correta === true
+){
+
+html +=
+"<br><br>✓ Acertou";
 
 }
 
-else if(item.correta===false){
+else if(
+item.correta === false
+){
 
-html+="<br><br>✗ Errou";
-
-}
-
-html+="</div>";
-html+="</div>";
-
-});
+html +=
+"<br><br>✗ Errou";
 
 }
 
 
-const abertas=
-registro.respostas_abertas || {};
+html +=
+"</div>";
 
 
-const labels={
+html +=
+"</div>";
+
+}
+);
+
+}
+
+
+/* RESPOSTAS ABERTAS */
+
+const abertas =
+registro.respostas_abertas ||
+{};
+
+
+const labels = {
 
 answer1:
 "Momento que escolheria voltar",
@@ -1353,117 +1648,227 @@ answer7:
 };
 
 
-Object.keys(labels).forEach(key=>{
+Object.keys(labels)
+.forEach(
+key=>{
 
-if(abertas[key]){
+if(
+abertas[key]
+){
 
-html+=
+html +=
 '<div class="answer-card">';
 
-html+=
-'<div class="admin-label">'+
-labels[key]+
+
+html +=
+'<div class="admin-label">' +
+labels[key] +
 "</div>";
 
-html+=
-'<div class="admin-answer">'+
-escapeHtml(abertas[key])+
+
+html +=
+'<div class="admin-answer">' +
+escapeHtml(
+abertas[key]
+) +
 "</div>";
 
-html+=
+
+html +=
 "</div>";
 
 }
 
-});
-
-
-html+=
-'<div class="answer-card">';
-
-html+=
-'<div class="admin-label">Futuro</div>';
-
-html+=
-'<div class="admin-answer">';
-
-html+=
-"Escolha: "+
-escapeHtml(
-registro.futuro_escolha || "—"
+}
 );
 
 
-if(registro.futuro_texto){
+/* FUTURO */
 
-html+=
-"<br><br>"+
+html +=
+'<div class="answer-card">';
+
+
+html +=
+'<div class="admin-label">' +
+"Futuro" +
+"</div>";
+
+
+html +=
+'<div class="admin-answer">';
+
+
+html +=
+"Escolha: ";
+
+
+html +=
+escapeHtml(
+registro.futuro_escolha ||
+"—"
+);
+
+
+if(
+registro.futuro_texto
+){
+
+html +=
+"<br><br>";
+
+
+html +=
 escapeHtml(
 registro.futuro_texto
 );
 
 }
 
-html+="</div>";
-html+="</div>";
+
+html +=
+"</div>";
 
 
-html+=
+html +=
+"</div>";
+
+
+/* IMPOSSÍVEL */
+
+html +=
 '<div class="answer-card">';
 
-html+=
-'<div class="admin-label">'+
-"Difícil significa impossível?"+
+
+html +=
+'<div class="admin-label">' +
+"Difícil significa impossível?" +
 "</div>";
 
-html+=
-'<div class="admin-answer">'+
+
+html +=
+'<div class="admin-answer">' +
 escapeHtml(
-registro.impossivel_escolha || "—"
-)+
+registro.impossivel_escolha ||
+"—"
+) +
 "</div>";
 
-html+=
+
+html +=
 "</div>";
 
 
-html+=
+/* FINAL */
+
+html +=
 '<div class="answer-card">';
 
-html+=
-'<div class="admin-label">'+
-"Próximo capítulo"+
+
+html +=
+'<div class="admin-label">' +
+"Próximo capítulo" +
 "</div>";
 
-html+=
-'<div class="admin-answer">'+
+
+html +=
+'<div class="admin-answer">' +
 escapeHtml(
-registro.final_escolha || "—"
-)+
+registro.final_escolha ||
+"—"
+) +
 "</div>";
 
-html+=
+
+html +=
 "</div>";
 
 
-card.innerHTML=html;
+/* COLOCA O HTML NO CARTÃO */
 
-container.appendChild(card);
+card.innerHTML =
+html;
+
+
+container.appendChild(
+card
+);
 
 });
 
 }
 
 
+/* ERRO INESPERADO */
+
+catch(err){
+
+console.error(
+"ERRO INESPERADO:",
+err
+);
+
+
+container.innerHTML =
+
+"<div class='admin-box'>" +
+
+"<h3>Erro inesperado</h3>" +
+
+"<div class='answer-card'>" +
+
+"<div class='admin-label'>" +
+"Detalhes" +
+"</div>" +
+
+"<div class='admin-answer'>" +
+
+escapeHtml(
+err.message ||
+String(err)
+) +
+
+"</div>" +
+
+"</div>" +
+
+"</div>";
+
+}
+
+}
+
+
+/* PROTEÇÃO DO HTML */
+
 function escapeHtml(text){
 
 return String(text)
 
-.replace(/&/g,"&amp;")
-.replace(/</g,"&lt;")
-.replace(/>/g,"&gt;")
-.replace(/"/g,"&quot;")
-.replace(/'/g,"&#039;");
+.replace(
+/&/g,
+"&amp;"
+)
+
+.replace(
+/</g,
+"&lt;"
+)
+
+.replace(
+/>/g,
+"&gt;"
+)
+
+.replace(
+/"/g,
+"&quot;"
+)
+
+.replace(
+/'/g,
+"&#039;"
+);
 
 }
 
